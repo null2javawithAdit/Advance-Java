@@ -1,0 +1,31 @@
+How the Data or information will flow in the class/packages?
+
+  Firstly we understand how frontend, backend and data base will communicate to each other.
+
+  CLIENT(frontend) will communicate to SERVER, and SERVER communicate to DATABASE.
+  OR,
+  CLIENT will communicate to CONTROLLER, CONTROLLER(main) communicate to SERVICE(bussiness logic), SERVICE communicate to DAO/REPOSITORY,
+  DAO will communicate to DATABASE. and sometimes CONTROLLER will directly communicate to DAO/REPOSITORY, when client(bussinessman)
+    bussiness logic in it.
+
+                                             CLIENT(frontend, webapp, or mobile App)
+                                                |
+                                                |
+                                                |
+                                    -------CONTROLLER(main methods present)
+                                    |           |
+                                    |           |
+                                    |           |
+                        (sometimes) |        SERVICE(bussiness logic or data validation)
+                                    |           |
+                                    |           |
+                                    |           |
+                                    ------DAO/REPOSITORY
+                                                |
+                                                |
+                                                |
+                                            DATABASE
+
+
+    How all these are communicating to each other?
+    By the help of DTO, it stands for Data Transfer Object. It used to transfer the data between different classes.
