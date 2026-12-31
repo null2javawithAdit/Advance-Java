@@ -157,4 +157,41 @@ public class ProductDao {
 		}
 
 	}
+	
+	public int[] createMultipleProduct(List<ProductRequestDto> dtos) {
+		
+		try(
+			Connection conn = MyJdbcConnection.getMyJdbcConnection();
+			PreparedStatement ps = conn.prepareStatement(PRODUCT_INSERT_QUERY)
+				){
+			
+			for (ProductRequestDto dto : dtos) {
+				
+				ps.setInt(1, dto.getId());
+				ps.setString(2, dto.getName());
+				ps.setDouble(3, dto.getPrice());
+				ps.setObject(4, dto.getMfd());
+				ps.setObject(5, dto.getExpd());
+				ps.setObject(6, LocalDateTime.now());
+
+				ps.addBatch();
+			}
+			conn.setAutoCommit(false);
+			
+			int a[] = ps.executeBatch();// int[], a[]---- int a[], b
+			
+			if(a!=null) {
+				conn.commit();
+			}else
+				conn.rollback();
+			
+			return a;
+			
+			
+		}catch (ClassNotFoundException | SQLException e) {
+			e.printStackTrace();
+			return null;
+		}
+		
+	}
 }
