@@ -10,11 +10,25 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+
 import jdbc_servlet_prepared_crud_project.conection.MyJdbcConnection;
 import jdbc_servlet_prepared_crud_project.dto.ProductRequestDto;
 
-public class ProductDao {
+/**
+ * It will communicate with Data base.
+ * OR
+ * It will give and fetch data or information about product from connected Data base(My SQL).
+ * @exception SQLException, ClassNotFoundException, SQLSyntaxErrorException
+ * 
+ * @author adit
+ * @see ProductController, DeleteProductIDByID, DisplayAllProduct, DisplayProductByID, UpdateProductExpdByID
+ *
+ */
 
+
+
+public class ProductDao {
+	
 	Connection conn = null;
 	PreparedStatement ps = null;
 	private final String PRODUCT_INSERT_QUERY = "insert into product(productid, name, price, mfd, expd, registrationDateTime) values(?,?,?,?,?,?)";
@@ -23,6 +37,12 @@ public class ProductDao {
 	private final String DISPLAY_PRODUCT_BY_ID_QUERY = "select * from product where productid = ?";
 	private final String DISPLAY_ALL_PRODUCT_QUERY = "select * from product";
 
+	
+	/**
+	 * It is responsible for giving the new data to Data Base.
+	 * @param requestDto
+	 */
+	
 	public void registerProductDao(ProductRequestDto requestDto) {
 
 		try(Connection conn = MyJdbcConnection.getMyJdbcConnection();
@@ -42,9 +62,19 @@ public class ProductDao {
 			System.out.println(msg);
 		} catch (ClassNotFoundException | SQLException e) {
 			e.printStackTrace();
-		} 
+		}
 
 	}
+	
+	/**
+	 * 
+	 * It is responsible for updating old Expire date to given Expire date
+	 * for specific given id.
+	 * 
+	 * @param id
+	 * @param expd
+	 * @return boolean
+	 */
 
 	public boolean updateExpdByID(int id, LocalDate expd) {
 
@@ -63,6 +93,12 @@ public class ProductDao {
 		} 
 
 	}
+	
+	/**
+	 * It is responsible for deleting product from data base of given id
+	 * @param id
+	 * @return boolean
+	 */
 
 	public boolean deleteProductByID(int id) {
 
@@ -79,6 +115,13 @@ public class ProductDao {
 		} 
 
 	}
+	
+	/**
+	 * It will display all the data of product of given specific id.
+	 * 
+	 * @param id
+	 * @return ProductRequestDto.
+	 */
 
 	public ProductRequestDto displayProductbyID(int id) {
 
@@ -118,6 +161,11 @@ public class ProductDao {
 		} 
 
 	}
+	
+	/**
+	 * It is responsible for the display all the data of all products.
+	 * @return List<ProductRequestDto>.
+	 */
 
 	public List<ProductRequestDto> displayAllProduct() {
 
@@ -157,6 +205,12 @@ public class ProductDao {
 		}
 
 	}
+	
+	/**
+	 * Using this method we can give multiple product data to data base instantly.
+	 * @param List<ProductRequestDto>
+	 * @return int[]
+	 */
 	
 	public int[] createMultipleProduct(List<ProductRequestDto> dtos) {
 		
